@@ -1,13 +1,6 @@
 class Solution {
 public:
     bool isPowerOfFour(int n) {
-       int inx=0;
-       while(pow(4,inx)<=n){
-        if(pow(4,inx)==n){
-            return true;
-        }
-        inx++;
-       }
-    return false;
+        return n > 0 && (n & (n - 1)) == 0 && (n & 0x55555555);
     }
 };
