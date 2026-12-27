@@ -1,11 +1,18 @@
 class Solution {
 public:
     bool isArraySpecial(vector<int>& nums) {
-        for(int i=1;i<nums.size();i++){
-            if((nums[i-1]-nums[i])%2==0){
+        // Iterate through indexes 0 to n - 1
+        for (int index = 0; index < nums.size() - 1; index++) {
+            // Compare the parities of the current and next number
+            if ((nums[index] & 1) ^ (nums[index + 1] & 1) == 0) {
+                // If the two adjacent numbers have the same parity, return
+                // false
                 return false;
             }
         }
-    return true;
+
+        // Return true if no pair of adjacent numbers with the same parity are
+        // found
+        return true;
     }
 };
