@@ -1,15 +1,15 @@
 class Solution {
 public:
     vector<int> separateDigits(vector<int>& nums) {
-        vector<int> ans;
-        for(int i=0;i<nums.size();i++){
-            string temp=to_string(nums[i]);
-            for(int j=0;j<temp.size();j++){
-                int a=temp[j]-'0';
-                ans.push_back(a);
+        vector<int> res;
+        for (int i = nums.size() - 1; i >= 0; i--) {
+            int x = nums[i];
+            while (x > 0) {
+                res.push_back(x % 10);
+                x /= 10;
             }
-            }
-        
-    return ans;
+        }
+        reverse(res.begin(), res.end());
+        return res;
     }
 };
